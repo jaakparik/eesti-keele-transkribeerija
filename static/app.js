@@ -67,6 +67,10 @@ transcribeBtn.addEventListener("click", async () => {
 
     const formData = new FormData();
     formData.append("file", selectedFile);
+    const polishSelect = document.getElementById("polish-select");
+    if (polishSelect && polishSelect.value) {
+        formData.append("polish", polishSelect.value);
+    }
 
     let resp;
     try {

@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eesti Keele Transkribreerija</title>
+    <title>Eesti Keele Transkribeerija</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <main>
-        <h1>Eesti Keele Transkribreerija</h1>
+        <h1>Eesti Keele Transkribeerija</h1>
         <p class="subtitle">Laadige helifail ja saage eestikeelne transkriptsioon</p>
 
         <!-- Upload section -->
@@ -32,6 +32,18 @@
                 <span id="file-name"></span>
                 <span id="file-size"></span>
             </div>
+            {% if polish_models %}
+            <div id="polish-option">
+                <label for="polish-select">Teksti viimistlemine (LLM):</label>
+                <select id="polish-select">
+                    <option value="">Väljas</option>
+                    {% for model in polish_models %}
+                    <option value="{{ model.value }}">{{ model.label }}</option>
+                    {% endfor %}
+                </select>
+                <p class="polish-hint">Parandab kirjavahemärgid ja ilmsed vead</p>
+            </div>
+            {% endif %}
             <button id="transcribe-btn" disabled>Transkribeeri</button>
         </div>
 

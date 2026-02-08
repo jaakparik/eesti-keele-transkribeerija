@@ -7,6 +7,7 @@ import uuid
 
 from flask import Flask, Response, jsonify, render_template, request, stream_with_context
 
+from polisher import get_available_models, polish_segments
 from transcriber import (
     align_speakers,
     convert_to_wav,
@@ -35,7 +36,7 @@ def sse_event(event_type, data):
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", polish_models=get_available_models())
 
 
 @app.route("/upload", methods=["POST"])
@@ -56,7 +57,8 @@ def upload():
     filepath = os.path.join(UPLOAD_DIR, f"{job_id}.{ext}")
     file.save(filepath)
 
-    jobs[job_id] = {"status": "uploaded", "filepath": filepath}
+    polish = request.form.get("polish", "")
+    jobs[job_id] = {"status": "uploaded", "filepath": filepath, "polish": polish}
     return jsonify({"job_id": job_id})
 
 
@@ -156,6 +158,15 @@ def transcribe_stream(job_id):
 
             aligned = align_speakers(chunks, diarization_segments)
             merged = merge_consecutive(aligned)
+
+            # Step 5: Optional LLM polishing
+            polish_provider = job.get("polish", "")
+            if polish_provider:
+                yield sse_event("status", {"message": "Teksti viimistlemine...", "progress": 96})
+                try:
+                    merged = polish_segments(merged, provider=polish_provider)
+                except Exception as e:
+                    print(f"Viimistlemise viga (jätkan ilma): {e}")
 
             yield sse_event("complete", {
                 "segments": merged,
