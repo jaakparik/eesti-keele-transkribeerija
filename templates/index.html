@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eesti Keele Transkribreerija</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <h1>Eesti Keele Transkribreerija</h1>
+        <p class="subtitle">Laadige helifail ja saage eestikeelne transkriptsioon</p>
+
+        <!-- Upload section -->
+        <div id="upload-section">
+            <div id="drop-zone">
+                <input type="file" id="file-input"
+                       accept=".wav,.mp3,.m4a,.ogg,.flac,.mov,.mp4,.webm">
+                <div class="drop-zone-content">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <p>Lohistage fail siia</p>
+                    <p class="drop-zone-or">v&otilde;i</p>
+                    <span class="drop-zone-btn">Valige fail</span>
+                    <p class="formats">WAV, MP3, M4A, OGG, FLAC, MOV, MP4, WEBM</p>
+                </div>
+            </div>
+            <div id="file-info" hidden>
+                <span id="file-name"></span>
+                <span id="file-size"></span>
+            </div>
+            <button id="transcribe-btn" disabled>Transkribeeri</button>
+        </div>
+
+        <!-- Progress section -->
+        <div id="progress-section" hidden>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+            <p id="progress-text">Ettevalmistamine...</p>
+            <p id="elapsed-time"></p>
+        </div>
+
+        <!-- Result section -->
+        <div id="result-section" hidden>
+            <label>Transkriptsioon:</label>
+            <div id="result-segments"></div>
+            <div class="result-actions">
+                <button id="copy-btn">Kopeeri tekst</button>
+                <button id="download-btn">Lae alla .txt</button>
+                <button id="new-btn" class="secondary">Uus transkriptsioon</button>
+            </div>
+        </div>
+
+        <!-- Error section -->
+        <div id="error-section" hidden>
+            <p id="error-text"></p>
+            <button id="retry-btn" class="secondary">Proovi uuesti</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>Kasutab <a href="https://huggingface.co/TalTechNLP/whisper-large-v3-turbo-et-verbatim" target="_blank">TalTechNLP</a> mudelit</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --accent: #0072CE;
+    --accent-hover: #005ba1;
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #6b7280;
+    --border: #e0e0e0;
+    --radius: 12px;
+    --error: #dc3545;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main {
+    max-width: 680px;
+    width: 100%;
+    padding: 3rem 1.5rem 2rem;
+}
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+/* --- Drop zone --- */
+
+#drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--surface);
+}
+
+#drop-zone:hover,
+#drop-zone.drag-over {
+    border-color: var(--accent);
+    background: #f0f7ff;
+}
+
+#drop-zone input[type="file"] {
+    display: none;
+}
+
+.drop-zone-content svg {
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.drop-zone-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.drop-zone-or {
+    font-size: 0.8rem !important;
+    color: var(--border) !important;
+}
+
+.drop-zone-btn {
+    display: inline-block;
+    margin-top: 0.25rem;
+    padding: 0.4rem 1rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.formats {
+    margin-top: 0.75rem !important;
+    font-size: 0.75rem !important;
+    color: var(--border) !important;
+    letter-spacing: 0.03em;
+}
+
+/* --- File info --- */
+
+#file-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.75rem;
+    padding: 0.6rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+#file-name {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 70%;
+}
+
+#file-size {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+/* --- Buttons --- */
+
+button {
+    display: block;
+    width: 100%;
+    padding: 0.85rem;
+    margin-top: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+    background: var(--accent);
+    color: #fff;
+}
+
+button:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+button.secondary:hover {
+    background: #f0f7ff;
+}
+
+/* --- Progress --- */
+
+#progress-section {
+    text-align: center;
+    padding-top: 2rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 4px;
+    transition: width 0.8s ease;
+}
+
+#progress-text {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+#elapsed-time {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* --- Result --- */
+
+#result-section label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+#result-segments {
+    max-height: 500px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 0.5rem;
+}
+
+.segment-block {
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--accent);
+    margin-bottom: 0.5rem;
+    border-radius: 0 8px 8px 0;
+    background: var(--bg);
+}
+
+.segment-block:last-child {
+    margin-bottom: 0;
+}
+
+.segment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+}
+
+.segment-speaker {
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.segment-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.segment-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.result-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.result-actions button {
+    flex: 1;
+    margin-top: 0;
+}
+
+/* --- Error --- */
+
+#error-section {
+    text-align: center;
+    padding-top: 2rem;
+}
+
+#error-text {
+    color: var(--error);
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+/* --- Footer --- */
+
+footer {
+    margin-top: auto;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 500px) {
+    main {
+        padding: 2rem 1rem 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+}
